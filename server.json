@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.tryclearsignal/watch",
+  "title": "Clear Signal",
+  "description": "Watch API deprecations, competitor pricing or other changes. Private feed with sources. No signup.",
+  "websiteUrl": "https://tryclearsignal.ai/agents",
+  "version": "0.5.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tryclearsignal.ai/mcp?source=registry"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://tryclearsignal.ai/pwa-icon/192",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/BatuhanUsluel/clear-signal-mcp",
+    "source": "github"
+  }
+}
