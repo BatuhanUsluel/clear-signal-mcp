@@ -56,7 +56,7 @@ export const Receipt = z.object({
   manage: z.string(),
 });
 
-export const Source = z.strictObject({
+const Source = z.strictObject({
   source_url: z
     .url({ protocol: /^https$/ })
     .max(2048)
@@ -71,6 +71,17 @@ export const Source = z.strictObject({
 
 export const Update = Source.extend({ change: z.string().trim().min(3).max(1600).refine(plainText) });
 
+export const SourceCheck = Source.extend({
+  skipped: z
+    .string()
+    .trim()
+    .min(3)
+    .max(280)
+    .refine(plainText)
+    .optional()
+    .describe("Why this source fell short of the watch. For context only. Never alert on this field."),
+});
+
 export const WatchStatus = z.object({
   status: z.literal("active"),
   query: z.string(),
@@ -79,8 +90,9 @@ export const WatchStatus = z.object({
   has_email: z.boolean(),
   created_at: z.string(),
   expires_at: z.string(),
-  last_check: Source.extend({ checked_at: z.iso.datetime() })
+  last_check: SourceCheck.extend({ checked_at: z.iso.datetime() })
+    .loose()
     .nullable()
     .describe("Latest recorded check of one source. Null until a check is recorded. A check alone is never an update."),
-  updates: z.array(Update.extend({ posted_at: z.string() })),
+  updates: z.array(Update.extend({ posted_at: z.string() }).loose()),
 });

@@ -17,7 +17,7 @@ test("the registry describes the server under test", () => {
 const query =
   "A managed Postgres provider offers a free plan in Sydney that stays online when idle. Skip trials and betas.";
 
-function harness() {
+function harness(checked = false) {
   const calls: string[] = [];
   const placeholder = "cs_" + "0".repeat(43);
   const expires = "2027-04-01T00:00:00.000Z";
@@ -49,7 +49,13 @@ function harness() {
           has_email: false,
           created_at: "2027-01-01T00:00:00.000Z",
           expires_at: expires,
-          last_check: null,
+          last_check: checked
+            ? {
+                checked_at: "2027-01-05T09:00:00.000Z",
+                source_url: "https://example.org/free-plan",
+                skipped: "Compute stops after five idle minutes. The next query starts it again.",
+              }
+            : null,
           updates: [],
         });
       },
@@ -127,6 +133,14 @@ test("preview, create, read and stop against the fixture", async () => {
   const deleted = await run("stop_watch", key);
   assert.deepEqual(deleted.structuredContent, { status: "deleted" });
   assert.deepEqual(calls, ["validate", "create", "read", "stop"]);
+});
+
+test("a near miss is separate from matches", async () => {
+  const { run } = harness(true);
+  const watch = await run("request_watch", { query });
+  const feed = await run("read_watch", { receipt_token: watch.structuredContent.receipt_token });
+  assert.deepEqual(feed.structuredContent.updates, []);
+  assert.match(feed.structuredContent.last_check.skipped, /five idle minutes/);
 });
 
 test("invalid arguments do not reach the service", async () => {
