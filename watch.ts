@@ -2,8 +2,7 @@ import * as z from "zod";
 
 export const SITE = "https://tryclearsignal.ai";
 export const WATCH_PATH = "/api/v1/watches";
-export const REQUEST_DESCRIPTION =
-  "Create a free 90-day watch for one public change. No source URL needed. Say what counts and what to skip. Our team reads your query, finds original sources and posts matches. Keep private details local. Save receipt_token privately to read or stop. Use dry_run=true to validate only.";
+export const REQUEST_DESCRIPTION = `Create a free 90-day watch for a public change. No source URL needed. Our team reads your query and posts matches. Use only authorized public wording. The private receipt_token is shown once. Before creating, check that a later run can retrieve it privately to read or stop. Otherwise offer ${SITE}/#draft=<URL-encoded public query>. Use dry_run=true to validate only.`;
 
 const plainText = (s: string) => s.isWellFormed() && !/\p{Cc}/u.test(s.replace(/[\n\r\t]/g, ""));
 const detail = z.string().trim().max(400).refine(plainText, "Use plain text.").nullish();

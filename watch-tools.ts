@@ -40,7 +40,7 @@ export function createWatchServer(actions: {
   const server = new McpServer(watchServer, {
     capabilities: { tools: { listChanged: false } },
     instructions:
-      "Watch for API retirements, competitor pricing or other public changes. You don’t need to know which source will announce it. Use request_watch with permission to share the wording and a private place to save receipt_token. Reuse it with read_watch. Report only new updates. last_check records a visit to one source. Keep keys out of chat, links and logs. Use stop_watch only on request.",
+      "Watch for API retirements, competitor pricing or other public changes. You don’t need to know which source will announce it. Use request_watch with permission to share the wording and a private place to keep receipt_token across sessions. If storage fails, tell the user and ask how to proceed. Don’t create a duplicate. Reuse the key with read_watch. Report only new updates. last_check records a visit to one source. Keep keys out of replies, links and shared logs. Use stop_watch only on request.",
   });
   server.registerTool(
     "request_watch",
