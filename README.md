@@ -70,7 +70,7 @@ The token appears once. Anyone holding it can read or delete that watch. Keep it
 
 ## Generate an HTTP client
 
-The [API index](apis.json) points to the [OpenAPI description](https://tryclearsignal.ai/openapi.json). Use version 2.3.1 or later. Older generated clients can lose the private key after a successful creation.
+The [API index](apis.json) points to the [OpenAPI description](https://tryclearsignal.ai/openapi.json). Use version 2.3.2 or later. Older generated clients can lose the private key after a successful creation.
 
 For example, [Kiota](https://learn.microsoft.com/en-us/openapi/kiota/) can generate a Python client without creating a watch.
 
@@ -78,7 +78,10 @@ For example, [Kiota](https://learn.microsoft.com/en-us/openapi/kiota/) can gener
 kiota generate -l Python -d https://tryclearsignal.ai/openapi.json -o ./clear_signal_client
 ```
 
-A dry run returns HTTP 200 and `valid`. Creation returns HTTP 201 and `active`. In Kiota 1.40.0 for Python, the key is at `result.active_watch.receipt_token`. In its TypeScript preview, check `result && "receiptToken" in result` before using `result.receiptToken`. Only items in `updates` are matches.
+A dry run returns HTTP 200 and `valid`. Creation returns HTTP 201 and `active`. Check the status before reading the private key. Some generators use one return type for both outcomes.
+
+- **Kiota 1.40.0** gives Python callers `result.active_watch.receipt_token`. In the TypeScript preview, check `result && "receiptToken" in result` before using `result.receiptToken`.
+- **OpenAPI Generator 7.29.0 for Kotlin** needs `--schema-mappings requestWatch_200_response=kotlin.Any` with the default Moshi client. Treat the response as a `Map<*, *>`. Check `body["status"] == "active"` before reading `body["receipt_token"]` as a string.
 
 ## Inspect the tools
 
