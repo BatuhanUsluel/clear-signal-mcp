@@ -20,6 +20,26 @@ Connection sharing turned on by default between [0.172.0](https://github.com/ope
 
 Setting [`mcp_2026_07_28 = true`](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/features/src/lib.rs#L2122-L2149) under `[features]` made HTTP work. With sharing off, the local server still needed [`CODEX_MCP_PROTOCOL_VERSION = "2026-07-28"`](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/rmcp-client/src/protocol_mode.rs#L37-L59) in its configured environment.
 
+## Codex lists the server but shows no tools
+
+**Check the first POST.** If you see `initialize`, check its response as above. If you see no POST, look for spaces in the local server name.
+
+[add-mcp](https://www.npmjs.com/package/add-mcp/v/2.8.0) can [use the catalog title as the name](https://github.com/neon-solutions/add-mcp/blob/36b2c27ec7048d7410f9825d8bdfe25422254885/src/find.ts#L345-L349). TOML allows spaces inside quotes. [Codex CLI rejects them](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/cli/src/mcp_cmd.rs#L1172-L1183). This can also affect [settings shared across editors](https://github.com/dyoshikawa/rulesync/issues/2215).
+
+We installed the same URL under three names. Codex listed all three in separate sessions.
+
+| Name in `config.toml` | First POST | Tools in Codex |
+| --- | --- | --- |
+| `clear signal web monitoring` | None | 0 |
+| `clear-signal-web-monitoring` | `initialize` | 3 |
+| `clear-signal` | `initialize` | 3 |
+
+For this server, rename `[mcp_servers."clear signal web monitoring"]` to `[mcp_servers.clear-signal]` if the name is free. Keep its URL and settings together. Review rules that reference the old name. Start a new session and check the tools again. For a fresh install, `add-mcp find` accepts `--name clear-signal`.
+
+[All 18 runs](codex-names.csv) used add-mcp 2.8.0 with Codex CLI 0.172.0, 0.173.0 and 0.180.0 on Linux ARM64. We served one example listing and our MCP handler on an isolated network, used fresh profiles and checked `mcpServerStatus/list` in both test orders. The last column records a separate `codex mcp add` in an empty profile.
+
+In [one registry snapshot](https://github.com/neon-solutions/add-mcp/blob/36b2c27ec7048d7410f9825d8bdfe25422254885/registry.json), 506 of 1,389 Streamable HTTP entries produced names outside the CLI’s allowed character set. We checked those names locally. We didn’t connect to those servers.
+
 ## Check the next release
 
 Use a fresh profile for each run. Look for the tool by name in the `mcpServerStatus/list` response from `codex app-server`. Repeat on a test server with `initialize` disabled. Check each transport you ship. If you host the server, count how often clients still open with `initialize`.

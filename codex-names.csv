@@ -1,0 +1,19 @@
+run_started_utc,order,codex_cli,add_mcp,name_source,server_key,config_written,server_listed,rpc_posts_observed,tools_listed,independent_mcp_add_exit_code
+2026-12-29T21:54:47Z,forward,0.172.0,2.8.0,from title,clear signal web monitoring,yes,yes,none,0,1
+2026-12-29T21:54:48Z,forward,0.172.0,2.8.0,explicit,clear-signal-web-monitoring,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:54:54Z,forward,0.172.0,2.8.0,explicit,clear-signal,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:00Z,forward,0.173.0,2.8.0,from title,clear signal web monitoring,yes,yes,none,0,1
+2026-12-29T21:55:01Z,forward,0.173.0,2.8.0,explicit,clear-signal-web-monitoring,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:07Z,forward,0.173.0,2.8.0,explicit,clear-signal,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:13Z,forward,0.180.0,2.8.0,from title,clear signal web monitoring,yes,yes,none,0,1
+2026-12-29T21:55:14Z,forward,0.180.0,2.8.0,explicit,clear-signal-web-monitoring,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:20Z,forward,0.180.0,2.8.0,explicit,clear-signal,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:26Z,reverse,0.180.0,2.8.0,explicit,clear-signal,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:32Z,reverse,0.180.0,2.8.0,explicit,clear-signal-web-monitoring,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:38Z,reverse,0.180.0,2.8.0,from title,clear signal web monitoring,yes,yes,none,0,1
+2026-12-29T21:55:39Z,reverse,0.173.0,2.8.0,explicit,clear-signal,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:45Z,reverse,0.173.0,2.8.0,explicit,clear-signal-web-monitoring,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:51Z,reverse,0.173.0,2.8.0,from title,clear signal web monitoring,yes,yes,none,0,1
+2026-12-29T21:55:52Z,reverse,0.172.0,2.8.0,explicit,clear-signal,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:55:58Z,reverse,0.172.0,2.8.0,explicit,clear-signal-web-monitoring,yes,yes,initialize > notifications/initialized > tools/list,3,0
+2026-12-29T21:56:04Z,reverse,0.172.0,2.8.0,from title,clear signal web monitoring,yes,yes,none,0,1

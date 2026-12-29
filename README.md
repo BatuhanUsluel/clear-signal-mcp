@@ -50,7 +50,7 @@ claude mcp add --transport http --scope user clear-signal 'https://tryclearsigna
 codex mcp add clear-signal --url 'https://tryclearsignal.ai/mcp?source=repo'
 ```
 
-[Does Codex CLI use MCP 2026-07-28 by default?](codex-mcp.md) See why a tool can work locally and disappear over HTTP.
+If [Codex lists the server but shows no tools](codex-mcp.md#codex-lists-the-server-but-shows-no-tools), check the local name and the [first request over HTTP](codex-mcp.md#what-broke).
 
 **Clients with an `mcpServers` configuration**
 
