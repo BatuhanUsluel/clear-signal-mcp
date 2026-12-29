@@ -3,7 +3,8 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { createWatchServer, watchServer } from "./watch-tools.ts";
-import { SITE } from "./watch.ts";
+import { SITE, WatchStatus } from "./watch.ts";
+import { newUpdates } from "./new-updates.mjs";
 
 const description = JSON.parse(await readFile(new URL("./server.json", import.meta.url), "utf8"));
 
@@ -14,8 +15,7 @@ test("the registry describes the server under test", () => {
   assert.deepEqual(description.remotes, [{ type: "streamable-http", url: SITE + "/mcp?source=registry" }]);
 });
 
-const query =
-  "A managed Postgres provider offers a free plan in Sydney that stays online when idle. Skip trials and betas.";
+const query = "Postman changes how many people can use its free plan together.";
 
 function harness(checked = false) {
   const calls: string[] = [];
@@ -52,8 +52,8 @@ function harness(checked = false) {
           last_check: checked
             ? {
                 checked_at: "2027-01-05T09:00:00.000Z",
-                source_url: "https://example.org/free-plan",
-                skipped: "Compute stops after five idle minutes. The next query starts it again.",
+                source_url: "https://blog.postman.com/new-capabilities-march-2026/",
+                skipped: "The announcement leaves existing teams to check their own transition terms.",
               }
             : null,
           updates: [],
@@ -140,7 +140,7 @@ test("a near miss is separate from matches", async () => {
   const watch = await run("request_watch", { query });
   const feed = await run("read_watch", { receipt_token: watch.structuredContent.receipt_token });
   assert.deepEqual(feed.structuredContent.updates, []);
-  assert.match(feed.structuredContent.last_check.skipped, /five idle minutes/);
+  assert.match(feed.structuredContent.last_check.skipped, /existing teams/);
 });
 
 test("invalid arguments do not reach the service", async () => {
@@ -163,4 +163,30 @@ test("a missing watch is an error with no structured content", async () => {
   assert.equal(reply.isError, true);
   assert.equal(reply.structuredContent, undefined);
   assert.equal(reply.content[0].type, "text");
+});
+
+test("a change, a repeat, and another change on the same page", async () => {
+  const { run } = harness(true);
+  const watch = await run("request_watch", { query });
+  const { structuredContent } = await run("read_watch", { receipt_token: watch.structuredContent.receipt_token });
+  const feed = WatchStatus.parse(structuredContent);
+  assert.deepEqual(newUpdates(feed), []);
+
+  const first = {
+    change: "One editor remains on an existing Free team.",
+    posted_at: "2027-01-06T09:00:00.000Z",
+    source_url: "https://example.org/plans",
+  };
+  const next = { ...first, change: "The team can choose a different editor." };
+  const read = WatchStatus.parse({ ...feed, updates: [next, first, first] });
+  assert.deepEqual(newUpdates(read), [first, next]);
+  assert.deepEqual(newUpdates(read, [first]), [next]);
+  assert.deepEqual(newUpdates(read, [first, next]), []);
+  assert.deepEqual(read.updates, [next, first, first]);
+});
+
+test("a failed read cannot pass as a quiet feed", () => {
+  assert.throws(() => newUpdates({ status: "deleted" }));
+  assert.throws(() => newUpdates({ error: "Unknown watch" }));
+  assert.throws(() => newUpdates({ status: "active", updates: [{}] }));
 });
