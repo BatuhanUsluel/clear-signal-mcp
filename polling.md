@@ -20,12 +20,24 @@ At [Clear Signal](https://tryclearsignal.ai/agents) we check by hand whether a c
 
 No. GitHub [announced a fee for self-hosted runners](https://blog.github.com/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/) and posted the postponement on the same page. Send a correction to anyone who got the original alert. A new subscriber needs only the [current rule](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
+A team planning runner capacity may want GitHub’s June 2026 proposals for [tracking peak usage](https://github.com/github/roadmap/issues/1246) and [limiting concurrent jobs](https://github.com/github/roadmap/issues/1248). Both mention future pricing. Neither sets a price or date, so a watch for a confirmed charge should stay quiet.
+
 Keep a checkpoint per monitor. Work back to it, deliver new results oldest first and record each successful handoff. Flag a gap if you can’t reach it. Revisit pending runs.
 
 - **Parallel** · Send `x-api-key`. Deduplicate by `event_id`. [Completions](https://docs.parallel.ai/monitor-api/monitor-events) mean no detection. Errors and completions have no event ID. Check warnings. History covers roughly 300 executions.
 - **Firecrawl** · Use a bearer API key. Keep check and page IDs. [Search](https://docs.firecrawl.dev/features/monitoring-web-scale) finds new URLs. Use a scrape or crawl target to catch edits on known pages. Default retention is 30 days.
 - **Exa** · Use a bearer API key. Save run IDs and [check each status](https://exa.ai/docs/reference/monitors/runs/get-a-run) before relying on the output. For [URL monitors](https://exa.ai/docs/monitors/url-monitors), the list embeds only 25 results per run. While `output.hasMore`, use `output.nextCursor` as `cursor` on `GET /monitors/{id}/runs/{runId}`. Leave `hasChange` unset throughout so you see errors. Check each `error.tag` even on completed runs. A diff-limit error advances the baseline.
 - **Clear Signal** · [Compare time, source and change together](README.md#poll-without-a-webhook). [Try it on Postman’s plan change](README.md#how-to-track-competitor-pricing-changes).
+
+## Can a feed return HTTP 200 and still miss a change?
+
+Yes. GitHub moved its Packages billing document twice. On December 29, 2026, the [first](https://github.com/github/docs/commits/main/content/billing/managing-billing-for-your-products/managing-billing-for-github-packages/about-billing-for-github-packages.md.atom), [second](https://github.com/github/docs/commits/main/content/billing/managing-billing-for-your-products/about-billing-for-github-packages.md.atom) and [current](https://github.com/github/docs/commits/main/content/billing/concepts/product-billing/github-packages.md.atom) Atom feeds all returned HTTP 200 with the same title. Only the current one included the [restored notice about free container storage](https://github.com/github/docs/commit/3152e017397df2529eb94cf36fcc17893636f310). Filtering titles for `GHCR` would have missed it too.
+
+Check that the feed still points to the right file. On [GitHub Docs](https://docs.github.com/en/billing/concepts/product-billing/github-packages#free-use-of-github-packages), follow **Make a contribution**. Compare the path after `blob/main/` with the one after `commits/main/` in the feed. If it changed, replace the path, keep the `.atom` suffix and review the missing period.
+
+GitHub [considers these Atom feeds unsupported](https://github.com/github/docs/issues/38439#issuecomment-2936837334). For a scheduled check, fetch the **article** with `Accept: text/markdown` and follow redirects. Both old addresses returned the current terms that way. [Try the oldest one](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-packages/about-billing-for-github-packages).
+
+[Save the OPML file](https://raw.githubusercontent.com/BatuhanUsluel/clear-signal-mcp/main/polling/github-billing.opml) for GHCR and self-hosted runners. Give each feed a name in your reader. To track just a fee or usage limit, [edit this GHCR watch in Clear Signal](https://tryclearsignal.ai/#draft=Tell%20me%20if%20GitHub%20announces%20a%20charge%20or%20a%20new%20limit%20for%20storing%20private%20images%20on%20GHCR%20or%20pulling%20them%20outside%20GitHub%20Actions.%20Include%20the%20start%20date%20if%20known.%20Ignore%20other%20packages%20and%20Actions%20artifacts.).
 
 ## Why did Firecrawl return 25 of 26 results with `next: null`?
 
