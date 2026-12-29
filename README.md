@@ -16,6 +16,8 @@ curl -qfsS 'https://tryclearsignal.ai/api/v1/watches?source=github' \
 
 Over [MCP](#connect), pass the same JSON to `request_watch`. For a real watch, use your own authorized wording and [save the key privately](https://tryclearsignal.ai/agents.md). Your agent can [check for updates](#poll-without-a-webhook) during a routine it already runs.
 
+[How to monitor LLM API price changes and model retirements](model-alerts.md) shows why a new feed reader can miss a shutdown and how to price an old run at a new rate.
+
 ## How to track competitor pricing changes
 
 Suppose your comparison page says two people can edit a shared workspace on Postman Free. **What evidence would make you take that down?**
