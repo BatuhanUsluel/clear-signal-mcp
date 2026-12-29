@@ -1,0 +1,103 @@
+API and version,Test case,Whole page,Lines with version,Matching row,Row count and contents,Recommended,Recommended result starts with
+Shopify 2026-04,Last access date,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-04,Deadline cell cleared,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-04,Other version updated,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Other version gets same date,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Target row reordered,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Target removed,Change,Change,No match,Change,Change,Rows: 0
+Shopify 2026-04,Target added,Change,Change,No baseline,Change,Change,Rows: 1
+Shopify 2026-04,Duplicate target,Change,Change,Change,Change,Change,Rows: 2
+Shopify 2026-04,Target label changed,Change,Change,No match,Change,Change,Rows: 0
+Shopify 2026-04,A different version released,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Page title only,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,New footer,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Table no longer present,Change,Change,No match,Change,Change,Rows: 0
+Shopify 2026-04,Table wrapper changes,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Status change,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-04,Deadline in separate paragraph,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,New tutorial text in row,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-04,Same HTML on second check,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Longer number in another row,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Version in bold,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-04,Stable to Latest stable,Change,Change,Change,Change,Quiet,Rows: 1
+LinkedIn Marketing 202604,Sunset date,Change,Change,Change,Change,Change,Rows: 1
+LinkedIn Marketing 202604,Deadline cell cleared,Change,Change,Change,Change,Change,Rows: 1
+LinkedIn Marketing 202604,Other version updated,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Other version gets same date,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Target row reordered,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Target removed,Change,Change,No match,Change,Change,Rows: 0
+LinkedIn Marketing 202604,Target added,Change,Change,No baseline,Change,Change,Rows: 1
+LinkedIn Marketing 202604,Duplicate target,Change,Change,Change,Change,Change,Rows: 2
+LinkedIn Marketing 202604,Target label changed,Change,Change,No match,Change,Change,Rows: 0
+LinkedIn Marketing 202604,A different version released,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Page title only,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,New footer,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Table no longer present,Change,Change,No match,Change,Change,Rows: 0
+LinkedIn Marketing 202604,Table wrapper changes,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Status change,Change,Change,Change,Change,Change,Rows: 1
+LinkedIn Marketing 202604,Deadline in separate paragraph,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,New tutorial text in row,Change,Change,Change,Change,Change,Rows: 1
+LinkedIn Marketing 202604,Same HTML on second check,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Longer number in another row,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+LinkedIn Marketing 202604,Version in bold,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Support date,Change,Change,Change,Change,Change,Rows: 1
+GitHub REST 2022-11-28,Deadline cell cleared,Change,Change,Change,Change,Change,Rows: 1
+GitHub REST 2022-11-28,Other version updated,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Other version gets same date,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Target row reordered,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Target removed,Change,Change,No match,Change,Change,Rows: 0
+GitHub REST 2022-11-28,Target added,Change,Change,No baseline,Change,Change,Rows: 1
+GitHub REST 2022-11-28,Duplicate target,Change,Change,Change,Change,Change,Rows: 2
+GitHub REST 2022-11-28,Target label changed,Change,Change,No match,Change,Change,Rows: 0
+GitHub REST 2022-11-28,A different version released,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Page title only,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,New footer,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Table no longer present,Change,Change,No match,Change,Change,Rows: 0
+GitHub REST 2022-11-28,Table wrapper changes,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Deadline in separate paragraph,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,New tutorial text in row,Change,Change,Change,Change,Change,Rows: 1
+GitHub REST 2022-11-28,Same HTML on second check,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Longer number in another row,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Version in bold,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2022-11-28,Version in link,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,First support date announced,Change,Change,Change,Change,Change,Rows: 1
+GitHub REST 2026-03-10,Deadline cell cleared,Change,Change,Change,Change,Change,Rows: 1
+GitHub REST 2026-03-10,Other version updated,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Other version gets same date,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Target row reordered,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Target removed,Change,Change,No match,Change,Change,Rows: 0
+GitHub REST 2026-03-10,Target added,Change,Change,No baseline,Change,Change,Rows: 1
+GitHub REST 2026-03-10,Duplicate target,Change,Change,Change,Change,Change,Rows: 2
+GitHub REST 2026-03-10,Target label changed,Change,Change,No match,Change,Change,Rows: 0
+GitHub REST 2026-03-10,A different version released,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Page title only,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,New footer,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Table no longer present,Change,Change,No match,Change,Change,Rows: 0
+GitHub REST 2026-03-10,Table wrapper changes,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Deadline in separate paragraph,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,New tutorial text in row,Change,Change,Change,Change,Change,Rows: 1
+GitHub REST 2026-03-10,Same HTML on second check,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Longer number in another row,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Version in bold,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+GitHub REST 2026-03-10,Version in link,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Last access date,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-10,Deadline cell cleared,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-10,Other version updated,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Other version gets same date,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Target row reordered,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Target removed,Change,Change,No match,Change,Change,Rows: 0
+Shopify 2026-10,Target added,Change,Change,No baseline,Change,Change,Rows: 1
+Shopify 2026-10,Duplicate target,Change,Change,Change,Change,Change,Rows: 2
+Shopify 2026-10,Target label changed,Change,Change,No match,Change,Change,Rows: 0
+Shopify 2026-10,A different version released,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Page title only,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,New footer,Change,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Table no longer present,Change,Change,No match,Change,Change,Rows: 0
+Shopify 2026-10,Table wrapper changes,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Deadline in separate paragraph,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,New tutorial text in row,Change,Change,Change,Change,Change,Rows: 1
+Shopify 2026-10,Same HTML on second check,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Longer number in another row,Change,Change,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Version in bold,Quiet,Quiet,Quiet,Quiet,Quiet,Rows: 1
+Shopify 2026-10,Latest stable to Stable,Change,Change,Change,Change,Quiet,Rows: 1
+Shopify 2026-10,Status change,Change,Change,Change,Change,Change,Rows: 1

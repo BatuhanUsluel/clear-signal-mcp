@@ -2,7 +2,7 @@ import * as z from "zod";
 
 export const SITE = "https://tryclearsignal.ai";
 export const WATCH_PATH = "/api/v1/watches";
-export const REQUEST_DESCRIPTION = `Create a free 90-day watch for public changes like API deprecations or competitor pricing. No URL needed. Our team reads your query and posts matches with sources to a private feed you poll. Use only authorized public wording. Use dry_run=true to validate only. Before creating, check that tool arguments and results stay private and you can retrieve receipt_token (shown once) across runs to read or stop. Otherwise offer ${SITE}/#draft=<URL-encoded public query>.`;
+export const REQUEST_DESCRIPTION = `Watch a public change. No URL needed. Our team reads your query. Send only authorized public text. Create only if inputs and results stay private and you can save and reuse receipt_token across runs. dry_run=true only validates your query. Poll the private feed with original links. Free for 90 days. Our team posts matches for API deprecations, competitor pricing and other changes. Save the key (shown once) to read or stop. Without private storage, offer ${SITE}/#draft=<URL-encoded public query>.`;
 
 const plainText = (s: string) => s.isWellFormed() && !/\p{Cc}/u.test(s.replace(/[\n\r\t]/g, ""));
 const detail = z.string().trim().max(400).refine(plainText, "Use plain text.").nullish();
@@ -16,7 +16,9 @@ export const WatchInput = z.strictObject(
       .max(1200)
       .refine(plainText, "Use plain text.")
       .refine((s) => /[\p{L}\p{N}]/u.test(s), "Include a letter or number.")
-      .describe("One public change that would affect a decision. Include a threshold or source when helpful."),
+      .describe(
+        "One change worth acting on. Use only public text you can share with our team. Add a threshold or source if useful.",
+      ),
     ignore: detail.describe("What looks similar but should stay quiet."),
     decision: detail.describe("What you would reconsider if this happened. Leave private details out."),
     via: z
@@ -29,7 +31,7 @@ export const WatchInput = z.strictObject(
       .union([z.email().max(254), z.string().trim().max(0)])
       .nullish()
       .describe("Only with explicit permission to contact this address about this watch. Omit by default."),
-    dry_run: z.boolean().optional().describe("Validate only. No watch is created."),
+    dry_run: z.boolean().optional().describe("Send the query for validation without creating a watch."),
   },
   {
     error: (issue) =>
