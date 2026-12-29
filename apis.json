@@ -1,0 +1,48 @@
+{
+  "aid": "tryclearsignal.ai:clear-signal",
+  "name": "Clear Signal",
+  "description": "Create a free 90-day watch, read its private feed or stop it over HTTP.",
+  "url": "https://raw.githubusercontent.com/BatuhanUsluel/clear-signal-mcp/main/apis.json",
+  "specificationVersion": "0.26",
+  "created": "2026-12-29",
+  "modified": "2026-12-29",
+  "tags": [
+    "change monitoring",
+    "agent tools"
+  ],
+  "apis": [
+    {
+      "aid": "tryclearsignal.ai:watches",
+      "name": "Clear Signal watches",
+      "description": "Watch a public change across sites. Free for 90 days. No signup.",
+      "image": "https://tryclearsignal.ai/pwa-icon/192",
+      "humanURL": "https://tryclearsignal.ai/agents",
+      "baseURL": "https://tryclearsignal.ai",
+      "tags": [
+        "API deprecations",
+        "competitor pricing",
+        "product releases"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://tryclearsignal.ai/openapi.json"
+        },
+        {
+          "type": "X-openapi",
+          "url": "https://tryclearsignal.ai/openapi.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://tryclearsignal.ai/agents"
+        }
+      ]
+    }
+  ],
+  "maintainers": [
+    {
+      "FN": "Clear Signal",
+      "url": "https://tryclearsignal.ai/"
+    }
+  ]
+}
