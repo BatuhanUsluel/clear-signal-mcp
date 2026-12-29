@@ -17,7 +17,7 @@ test("the registry describes the server under test", () => {
 
 const query = "Postman changes how many people can use its free plan together.";
 
-function harness(checked = false) {
+function harness(checked = false, options: { legacy?: "reject" } = {}) {
   const calls: string[] = [];
   const placeholder = "cs_" + "0".repeat(43);
   const expires = "2027-04-01T00:00:00.000Z";
@@ -65,6 +65,7 @@ function harness(checked = false) {
         return Response.json({ status: "deleted" });
       },
     }),
+    options,
   );
   // Requests stay in memory. There is no listener, network access or persistent store.
   const version = "2026-07-28";
@@ -97,8 +98,55 @@ function harness(checked = false) {
     const { result } = await response.json();
     return result;
   }
-  return { calls, run };
+  return { calls, run, handler };
 }
+
+test("HTTP discovery still lists the watch tools when a client opens with initialize", async () => {
+  // Codex CLI 0.180.0 sends the version in the body first, then in headers.
+  const version = "2025-06-18";
+  function post(method: string, id?: number, params?: object) {
+    return new Request("https://example.org/mcp", {
+      method: "POST",
+      headers: {
+        Accept: "application/json, text/event-stream",
+        "Content-Type": "application/json",
+        ...(method === "initialize" ? {} : { "MCP-Protocol-Version": version }),
+      },
+      body: JSON.stringify({ jsonrpc: "2.0", id, method, params }),
+    });
+  }
+  // The pinned SDK sends each legacy success as a single event.
+  async function message(response: Response) {
+    assert.match(response.headers.get("Content-Type") ?? "", /^text\/event-stream/);
+    const lines = (await response.text()).split(/\r?\n/).filter(line => line.startsWith("data:"));
+    assert.equal(lines.length, 1);
+    return JSON.parse(lines[0].slice(5));
+  }
+  const initialize = () =>
+    post("initialize", 1, {
+      protocolVersion: version,
+      capabilities: {},
+      clientInfo: { name: "discovery-test", version: "1.0" },
+    });
+
+  const { handler, calls, run } = harness();
+  const opening = await handler.fetch(initialize());
+  assert.equal(opening.status, 200);
+  assert.equal((await message(opening)).result.protocolVersion, version);
+  assert.equal((await handler.fetch(post("notifications/initialized"))).status, 202);
+  const listing = await handler.fetch(post("tools/list", 2));
+  assert.equal(listing.status, 200);
+  const names = (result: { tools: { name: string }[] }) => result.tools.map(tool => tool.name);
+  assert.deepEqual(names((await message(listing)).result), names(await run()));
+  assert.deepEqual(calls, []);
+
+  const strict = harness(false, { legacy: "reject" });
+  const rejection = await strict.handler.fetch(initialize());
+  assert.equal(rejection.status, 400);
+  assert.equal((await rejection.json()).error.code, -32022);
+  assert.deepEqual(names(await strict.run()), names(await run()));
+  assert.deepEqual(strict.calls, []);
+});
 
 test("inspect the tools and their declared effects", async () => {
   const { run, calls } = harness();

@@ -1,0 +1,53 @@
+client,version,client_interface,settings,transport,server,order,completed_utc,first_mcp_version,client_methods,server_observed,client_observed
+Codex CLI,0.172.0,app-server inventory,defaults,http,dual,dual first,2026-12-29T14:17:11Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.172.0,app-server inventory,defaults,http,dual,strict first,2026-12-29T14:17:43Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.172.0,app-server inventory,defaults,http,strict,dual first,2026-12-29T14:17:12Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.172.0,app-server inventory,defaults,http,strict,strict first,2026-12-29T14:17:43Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.172.0,app-server inventory,defaults,stdio,dual,dual first,2026-12-29T14:17:10Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.172.0,app-server inventory,defaults,stdio,dual,strict first,2026-12-29T14:17:44Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.172.0,app-server inventory,defaults,stdio,strict,dual first,2026-12-29T14:17:11Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.172.0,app-server inventory,defaults,stdio,strict,strict first,2026-12-29T14:17:44Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.173.0,app-server inventory,defaults,http,dual,dual first,2026-12-29T14:17:14Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.173.0,app-server inventory,defaults,http,dual,strict first,2026-12-29T14:17:45Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.173.0,app-server inventory,defaults,http,strict,dual first,2026-12-29T14:17:14Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.173.0,app-server inventory,defaults,http,strict,strict first,2026-12-29T14:17:45Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.173.0,app-server inventory,defaults,stdio,dual,dual first,2026-12-29T14:17:12Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.173.0,app-server inventory,defaults,stdio,dual,strict first,2026-12-29T14:17:46Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.173.0,app-server inventory,defaults,stdio,strict,dual first,2026-12-29T14:17:13Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.173.0,app-server inventory,defaults,stdio,strict,strict first,2026-12-29T14:17:46Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,defaults,http,dual,dual first,2026-12-29T14:17:16Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,defaults,http,dual,strict first,2026-12-29T14:17:47Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,defaults,http,strict,dual first,2026-12-29T14:17:17Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,defaults,http,strict,strict first,2026-12-29T14:17:47Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,defaults,stdio,dual,dual first,2026-12-29T14:17:15Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,defaults,stdio,dual,strict first,2026-12-29T14:17:48Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,defaults,stdio,strict,dual first,2026-12-29T14:17:16Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,defaults,stdio,strict,strict first,2026-12-29T14:17:47Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,http,dual,dual first,2026-12-29T14:18:15Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,http,dual,strict first,2026-12-29T14:18:28Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,http,strict,dual first,2026-12-29T14:18:16Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,http,strict,strict first,2026-12-29T14:18:28Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,stdio,dual,dual first,2026-12-29T14:18:14Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,stdio,dual,strict first,2026-12-29T14:18:29Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,stdio,strict,dual first,2026-12-29T14:18:15Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,modern flag,stdio,strict,strict first,2026-12-29T14:18:29Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off,http,dual,dual first,2026-12-29T14:18:18Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off,http,dual,strict first,2026-12-29T14:18:30Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off,http,strict,dual first,2026-12-29T14:18:18Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,sharing off,http,strict,strict first,2026-12-29T14:18:30Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,sharing off,stdio,dual,dual first,2026-12-29T14:18:16Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off,stdio,dual,strict first,2026-12-29T14:18:31Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off,stdio,strict,dual first,2026-12-29T14:18:17Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,sharing off,stdio,strict,strict first,2026-12-29T14:18:31Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,http,dual,dual first,2026-12-29T14:18:20Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,http,dual,strict first,2026-12-29T14:18:32Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,http,strict,dual first,2026-12-29T14:18:21Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,http,strict,strict first,2026-12-29T14:18:32Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,stdio,dual,dual first,2026-12-29T14:18:19Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,stdio,dual,strict first,2026-12-29T14:18:34Z,2025-06-18,initialize > notifications/initialized > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,stdio,strict,dual first,2026-12-29T14:18:20Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag,stdio,strict,strict first,2026-12-29T14:18:33Z,2025-06-18,initialize,rejected opening,name absent
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag + stdio version,stdio,dual,dual first,2026-12-29T14:18:21Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag + stdio version,stdio,dual,strict first,2026-12-29T14:18:36Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag + stdio version,stdio,strict,dual first,2026-12-29T14:18:22Z,2026-07-28,server/discover > tools/list,tool sent,name seen
+Codex CLI,0.180.0,app-server inventory,sharing off + modern flag + stdio version,stdio,strict,strict first,2026-12-29T14:18:35Z,2026-07-28,server/discover > tools/list,tool sent,name seen
