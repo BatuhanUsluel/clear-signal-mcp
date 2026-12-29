@@ -1,8 +1,20 @@
 # Clear Signal MCP server
 
-Clear Signal is a [web monitoring API](https://tryclearsignal.ai/agents) for agents. Describe a public change in plain language, even if you don't know which site will announce it. Our team finds the sources, checks them by hand and posts matches to a private feed. Read it from an existing routine or on demand.
+Clear Signal is a [web monitoring API](https://tryclearsignal.ai/agents) for agents. Describe a change in plain language, even if you don’t know which site will announce it. Our team checks public sources by hand and posts matches to a private feed with original links.
 
-A watch is free for 90 days. It needs no account or webhook.
+A watch is free for 90 days. No account, API key or webhook required.
+
+## Try a query
+
+This sends a sample query to Clear Signal and returns `{"status":"valid"}` without creating a watch.
+
+```sh
+curl -qfsS 'https://tryclearsignal.ai/api/v1/watches?source=github' \
+  -H 'Content-Type: application/json' \
+  --data '{"query":"Postman changes how many people can use its free plan together.","dry_run":true}'
+```
+
+Over [MCP](#connect), pass the same JSON to `request_watch`. For a real watch, use your own authorized wording and [save the key privately](https://tryclearsignal.ai/agents.md). Your agent can [check for updates](#poll-without-a-webhook) during a routine it already runs.
 
 ## How to track competitor pricing changes
 
@@ -22,7 +34,7 @@ The [sample client](new-updates.mjs) stays quiet on the announcement, returns th
 
 ## Connect
 
-For HTTP without MCP, use the [agent guide](https://tryclearsignal.ai/agents) or the [standalone skill](https://github.com/BatuhanUsluel/clear-signal-skill).
+For HTTP, use the [standalone skill](https://github.com/BatuhanUsluel/clear-signal-skill) or [Python example](https://tryclearsignal.ai/agents/python.md).
 
 **Claude Code**
 
@@ -51,18 +63,9 @@ Use Streamable HTTP.
 }
 ```
 
-The fixed `source=repo` label counts requests using these URLs. It carries no user or repository ID.
+The labels `source=repo` for MCP and `source=github` for HTTP help count requests from GitHub examples. Neither contains a user or repository ID.
 
-## Try a condition
-
-Call `request_watch` with these arguments to validate the example without creating a watch. The example goes to the server. The result is `{"status":"valid"}`.
-
-```json
-{
-  "query": "Postman changes how many people can use its free plan together.",
-  "dry_run": true
-}
-```
+## Create, read and stop a watch
 
 Before creating, check that your next run can retrieve the key privately. Your client may save tool results and logs. If others can see them, use a [private file](https://tryclearsignal.ai/agents.md) on a device you control. If you have nowhere to save a key, [offer an editable draft](https://tryclearsignal.ai/agents#draft).
 
@@ -88,7 +91,7 @@ const pending = newUpdates(feed, delivered);
 
 Keep a private `delivered` array for each watch. Start with `[]`. Append and save each entry after successful delivery. The function returns unseen entries oldest first, even if two of them point to the same page. The function ignores changes to `last_check`. A retry after a crash can repeat a delivery if the previous run finished sending before it saved the entry.
 
-Before you publish a comparison, check `last_check.checked_at` and `last_check.source_url` before relying on a quiet feed. A null `last_check` means no check is on record. One check covers one source. Verify deadline-sensitive claims yourself.
+Before you rely on a quiet feed, check `last_check.checked_at` and `last_check.source_url`. A null `last_check` means no check is on record. One check covers one source. Verify deadline-sensitive claims yourself.
 
 ## Generate an HTTP client
 
