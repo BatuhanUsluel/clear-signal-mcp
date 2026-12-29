@@ -81,6 +81,8 @@ The token appears once. Anyone holding it can read or delete that watch. Keep it
 
 ## Poll without a webhook
 
+[Which web monitoring APIs work without a webhook?](polling.md) Compare Parallel, Firecrawl, Exa and Clear Signal. Run a local test that catches a missing alert after a failed page request.
+
 Pass the `structuredContent` from a successful `read_watch` call or the body of an HTTP feed to `newUpdates`. Treat errors as failed checks. Each update includes `change`, `source_url` and `posted_at`. Use the [feed schema](watch.ts) to validate data before processing it.
 
 ```js
