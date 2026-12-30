@@ -51,7 +51,7 @@
     }
   },
   "follow_up": {
-    "public_question": "https://github.com/BatuhanUsluel/clear-signal-mcp/issues/new?template=search-access.yml",
+    "public_question": "https://github.com/tryclearsignal/clear-signal-mcp/issues/new?template=search-access.yml",
     "private_watch": "https://tryclearsignal.ai/agents.md",
     "publisher": "Clear Signal"
   }

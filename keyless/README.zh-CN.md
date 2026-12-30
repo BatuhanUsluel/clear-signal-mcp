@@ -35,7 +35,7 @@ node keyless/config.mjs vscode firecrawl
 
 ## 什么变化会让你换服务或改配置？
 
-- **希望在 GitHub 看到答复。** [公开提问](https://github.com/BatuhanUsluel/clear-signal-mcp/issues/new?template=search-access.yml)，写下你在等的变化，订阅该问题的回复。问题和你的 GitHub 身份都会公开。
+- **希望在 GitHub 看到答复。** [公开提问](https://github.com/tryclearsignal/clear-signal-mcp/issues/new?template=search-access.yml)，写下你在等的变化，订阅该问题的回复。问题和你的 GitHub 身份都会公开。
 - **希望只有自己的助手收到更新。** 按 [Clear Signal 的说明](https://tryclearsignal.ai/agents.md)提交一条获准分享的查询，只写你关心的公开信息。我们会人工核对，条件满足时把消息和原始链接放进专属订阅里。免费 90 天，请妥善保存返回的 `receipt_token`。
 
 运行上面的配置命令不会帮你提问或订阅。想让搜索服务商代跑定时监测，可以查看 [providers.json](providers.json) 中各家的 `recurring_docs`。搜索免密钥，不代表定时监测也免费。

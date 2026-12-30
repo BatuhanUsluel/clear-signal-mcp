@@ -37,7 +37,7 @@ Check that the feed still points to the right file. On [GitHub Docs](https://doc
 
 GitHub [considers these Atom feeds unsupported](https://github.com/github/docs/issues/38439#issuecomment-2936837334). For a scheduled check, fetch the **article** with `Accept: text/markdown` and follow redirects. Both old addresses returned the current terms that way. [Try the oldest one](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-packages/about-billing-for-github-packages).
 
-[Save the OPML file](https://raw.githubusercontent.com/BatuhanUsluel/clear-signal-mcp/main/polling/github-billing.opml) for GHCR and self-hosted runners. Give each feed a name in your reader. To track just a fee or usage limit, [edit this GHCR watch in Clear Signal](https://tryclearsignal.ai/#draft=Tell%20me%20if%20GitHub%20announces%20a%20charge%20or%20a%20new%20limit%20for%20storing%20private%20images%20on%20GHCR%20or%20pulling%20them%20outside%20GitHub%20Actions.%20Include%20the%20start%20date%20if%20known.%20Ignore%20other%20packages%20and%20Actions%20artifacts.).
+[Save the OPML file](https://raw.githubusercontent.com/tryclearsignal/clear-signal-mcp/main/polling/github-billing.opml) for GHCR and self-hosted runners. Give each feed a name in your reader. To track just a fee or usage limit, [edit this GHCR watch in Clear Signal](https://tryclearsignal.ai/#draft=Tell%20me%20if%20GitHub%20announces%20a%20charge%20or%20a%20new%20limit%20for%20storing%20private%20images%20on%20GHCR%20or%20pulling%20them%20outside%20GitHub%20Actions.%20Include%20the%20start%20date%20if%20known.%20Ignore%20other%20packages%20and%20Actions%20artifacts.).
 
 ## Why did Firecrawl return 25 of 26 results with `next: null`?
 

@@ -37,7 +37,7 @@ Merge one entry into your existing [Codex `config.toml`](https://learn.chatgpt.c
 
 If a provider changes a rule you rely on, where would you want the answer?
 
-- **On GitHub.** [Ask for a public update](https://github.com/BatuhanUsluel/clear-signal-mcp/issues/new?template=search-access.yml). Write the future change that matters to you and subscribe to replies. Anyone can read the question.
+- **On GitHub.** [Ask for a public update](https://github.com/tryclearsignal/clear-signal-mcp/issues/new?template=search-access.yml). Write the future change that matters to you and subscribe to replies. Anyone can read the question.
 - **In a private feed.** [Create a Clear Signal watch](https://tryclearsignal.ai/agents.md) with your own authorized description of a public change. Our team checks sources and posts matches with original links. Free for 90 days. Save the returned `receipt_token` privately.
 
 The setup commands do neither. If you want the search provider to run a recurring check itself, see `recurring_docs` for each provider in [providers.json](providers.json). Keyless search does not imply free hosted monitoring.

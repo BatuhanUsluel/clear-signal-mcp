@@ -40,7 +40,7 @@ The [sample client](new-updates.mjs) stays quiet on the announcement, returns th
 
 ## Connect
 
-For HTTP, use the [standalone skill](https://github.com/BatuhanUsluel/clear-signal-skill) or [Python example](https://tryclearsignal.ai/agents/python.md).
+For HTTP, use the [standalone skill](https://github.com/tryclearsignal/clear-signal-skill) or [Python example](https://tryclearsignal.ai/agents/python.md).
 
 **A Python connector gets HTTP 403, error 1010**
 
