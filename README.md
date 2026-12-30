@@ -101,6 +101,8 @@ Keep a private `delivered` array for each watch. Start with `[]`. Append and sav
 
 Before you rely on a quiet feed, check `last_check.checked_at` and `last_check.source_url`. A null `last_check` means no check is on record. One check covers one source. Verify deadline-sensitive claims yourself.
 
+[OpenClaw cron](openclaw-cron.md) can skip the model turn when a feed is quiet. Here’s how to tell an empty result from a failed MCP call.
+
 ## Generate an HTTP client
 
 The [API index](apis.json) points to the [OpenAPI description](https://tryclearsignal.ai/openapi.json). Use version 2.3.2 or later. Older generated clients can lose the watch key after a successful creation.

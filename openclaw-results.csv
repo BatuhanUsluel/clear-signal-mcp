@@ -1,0 +1,20 @@
+Test,Expected,Docs example,Guard,Guard reason
+empty,quiet,quiet,quiet,-
+explicit success,quiet,quiet,quiet,-
+new,admit,admit,admit,-
+two new,admit,admit,admit,-
+error only,fail,quiet,fail,Error: MCP tool failed
+error with empty list,fail,quiet,fail,Error: MCP tool failed
+error with stale data,fail,admit,fail,Error: MCP tool failed
+text only,fail,quiet,fail,Error: Expected a meetings array
+missing list,fail,quiet,fail,Error: Expected a meetings array
+null list,fail,quiet,fail,Error: Expected a meetings array
+empty string,fail,quiet,fail,Error: Expected a meetings array
+missing id,fail,admit,fail,Error: Bad or repeated meeting ID
+blank id,fail,admit,fail,Error: Bad or repeated meeting ID
+repeated id,fail,admit,fail,Error: Bad or repeated meeting ID
+old cursor,fail,admit,fail,Error: Bad or repeated meeting ID
+invalid first item,fail,admit,fail,Error: Bad or repeated meeting ID
+thrown tool error,fail,fail,fail,Error: Tool could not connect
+wrong order,unknown,admit,admit,-
+outdated but well formed,unknown,admit,admit,-
