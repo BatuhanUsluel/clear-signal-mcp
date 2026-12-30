@@ -20,6 +20,8 @@ Over [MCP](#connect), pass the same JSON to `request_watch`. For a real watch, u
 
 [How to monitor LLM API price changes and model retirements](model-alerts.md) shows why a new feed reader can miss a shutdown and how to price an old run at a new rate.
 
+[Which search MCP servers work without an API key?](keyless/) Compare five providers and print a single connection for Codex, Claude Code or VS Code. [中文说明](keyless/README.zh-CN.md)
+
 ## How to track competitor pricing changes
 
 Suppose your comparison page says two people can edit a shared workspace on Postman Free. **What evidence would make you take that down?**

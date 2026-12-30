@@ -1,0 +1,58 @@
+{
+  "checked": "2026-12-30",
+  "scope": "Public web search and page retrieval over remote Streamable HTTP MCP, without a provider account or API key. Limits and regional rules apply. This file performs no searches.",
+  "providers": {
+    "exa": {
+      "url": "https://mcp.exa.ai/mcp",
+      "headers": {},
+      "limit": "Daily free limits apply to the standard endpoint. The EU endpoint requires authentication. Exa Agent requires sign-in or a key.",
+      "docs": "https://exa.ai/docs/get-started/exa-mcp",
+      "limits": "https://exa.ai/mcp",
+      "recurring": "Exa's create-monitor example sends x-api-key.",
+      "recurring_docs": "https://exa.ai/docs/reference/monitors/create-a-monitor"
+    },
+    "firecrawl": {
+      "url": "https://mcp.firecrawl.dev/v2/mcp",
+      "headers": {},
+      "limit": "Search, Scrape and Parse share daily limits per IP. Either the request cap or the credit cap can stop calls.",
+      "docs": "https://docs.firecrawl.dev/quickstarts/antigravity",
+      "limits": "https://docs.firecrawl.dev/rate-limits",
+      "recurring": "Monitoring is outside the keyless MCP tool set. Firecrawl documents it with an API key.",
+      "recurring_docs": "https://docs.firecrawl.dev/features/monitoring"
+    },
+    "keenable": {
+      "url": "https://api.keenable.ai/mcp-public",
+      "headers": {},
+      "limit": "Search and fetch share IP limits across HTTP and MCP. Per-second and hourly limits apply alongside a rolling 30-day budget checked daily. The advertised 100,000 monthly requests refer to an account.",
+      "docs": "https://docs.keenable.ai/guides/keyless-access",
+      "limits": "https://docs.keenable.ai/rate-limits",
+      "plan": "https://keenable.ai/pricing",
+      "recurring": "Live Monitors needs a key.",
+      "recurring_docs": "https://docs.keenable.ai/api-reference/monitors/create"
+    },
+    "parallel": {
+      "url": "https://mcp.parallel.ai/mcp",
+      "headers": {},
+      "limit": "Web search and fetch have lower rate limits without a key. Web research requires authentication.",
+      "docs": "https://docs.parallel.ai/integrations/mcp/quickstart",
+      "recurring": "Parallel's Monitor API quickstart uses x-api-key.",
+      "recurring_docs": "https://docs.parallel.ai/monitor-api/monitor-quickstart"
+    },
+    "tavily": {
+      "url": "https://mcp.tavily.com/mcp/",
+      "headers": {
+        "X-Tavily-Access-Mode": "keyless"
+      },
+      "limit": "Search and Extract have limited keyless use. The free account's 1,000 monthly credits require a key. This header value is public.",
+      "docs": "https://docs.tavily.com/documentation/keyless",
+      "limits": "https://help.tavily.com/articles/8298987937-billing-credits-usage-limits",
+      "recurring": "Tavily's watch skill relies on a separate scheduler and local state.",
+      "recurring_docs": "https://github.com/tavily-ai/tavily-power/blob/main/skills/watch-for-changes/SKILL.md"
+    }
+  },
+  "follow_up": {
+    "public_question": "https://github.com/BatuhanUsluel/clear-signal-mcp/issues/new?template=search-access.yml",
+    "private_watch": "https://tryclearsignal.ai/agents.md",
+    "publisher": "Clear Signal"
+  }
+}

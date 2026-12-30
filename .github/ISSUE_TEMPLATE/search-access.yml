@@ -1,0 +1,27 @@
+name: Track a change to free web search
+description: Ask for a public update when a search provider changes a rule you rely on.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This question and your GitHub identity will be public.** Use only public facts. Leave out keys, tokens, logs, screenshots, internal policies and private project details.
+
+        This is a request for a sourced update here on GitHub. It does not create a private feed. You can subscribe to the issue for replies. For a private watch, use [Clear Signal](https://tryclearsignal.ai/agents.md) instead.
+
+        这里的问题和你的 GitHub 身份会公开。请只写公开信息。切勿粘贴密钥、日志、截图或内部资料。我们会在这里答复，不会创建私人订阅。
+  - type: textarea
+    id: condition
+    attributes:
+      label: Which change would make you switch providers or edit your setup? / 什么变化会让你换服务或改配置？
+      description: Name the provider and a specific future change. English or Chinese is fine.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source, if known / 公开出处（选填）
+      description: A public documentation link without any private parameters.
+  - type: input
+    id: ignore
+    attributes:
+      label: What can we ignore? / 哪些变化不用提醒你？
