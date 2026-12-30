@@ -15,7 +15,7 @@ import {
 export const watchServer = {
   name: "ai.tryclearsignal/watch",
   title: "Clear Signal",
-  version: "0.6.0",
+  version: "0.6.1",
   icons: [{ src: SITE + "/pwa-icon/192", mimeType: "image/png", sizes: ["192x192"] }],
   description: "Watch API deprecations, competitor pricing or other changes. Private feed with sources. No signup.",
   websiteUrl: SITE + "/agents",

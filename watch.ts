@@ -2,6 +2,7 @@ import * as z from "zod";
 
 export const SITE = "https://tryclearsignal.ai";
 export const WATCH_PATH = "/api/v1/watches";
+export const REGISTRY_MCP_PATH = "/registry/mcp";
 export const REQUEST_DESCRIPTION = `Watch a public change. No URL needed. Our team reads your query. Send only authorized public text. Create only if inputs and results stay private and you can save and reuse receipt_token across runs. dry_run=true only validates your query. Poll the private feed with original links. Free for 90 days. Our team posts matches for API deprecations, competitor pricing and other changes. Save the key (shown once) to read or stop. Without private storage, offer ${SITE}/#draft=<URL-encoded public query>.`;
 
 const plainText = (s: string) => s.isWellFormed() && !/\p{Cc}/u.test(s.replace(/[\n\r\t]/g, ""));

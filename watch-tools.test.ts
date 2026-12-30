@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { createWatchServer, watchServer } from "./watch-tools.ts";
-import { SITE, WatchStatus } from "./watch.ts";
+import { REGISTRY_MCP_PATH, SITE, WatchStatus } from "./watch.ts";
 import { newUpdates } from "./new-updates.mjs";
 
 const description = JSON.parse(await readFile(new URL("./server.json", import.meta.url), "utf8"));
@@ -12,7 +12,8 @@ test("the registry describes the server under test", () => {
   for (const [field, value] of Object.entries(watchServer)) {
     assert.deepEqual(description[field], value);
   }
-  assert.deepEqual(description.remotes, [{ type: "streamable-http", url: SITE + "/mcp?source=registry" }]);
+  assert.deepEqual(description.remotes, [{ type: "streamable-http", url: SITE + REGISTRY_MCP_PATH }]);
+  assert.match(description.remotes[0].url, /^https:\/\/[a-z0-9.-]+\/[a-z0-9/-]+$/);
 });
 
 const query = "Postman changes how many people can use its free plan together.";

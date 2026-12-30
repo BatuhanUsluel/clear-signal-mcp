@@ -4,11 +4,11 @@
   "title": "Clear Signal",
   "description": "Watch API deprecations, competitor pricing or other changes. Private feed with sources. No signup.",
   "websiteUrl": "https://tryclearsignal.ai/agents",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://tryclearsignal.ai/mcp?source=registry"
+      "url": "https://tryclearsignal.ai/registry/mcp"
     }
   ],
   "icons": [
