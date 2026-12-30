@@ -42,6 +42,19 @@ The [sample client](new-updates.mjs) stays quiet on the announcement, returns th
 
 For HTTP, use the [standalone skill](https://github.com/BatuhanUsluel/clear-signal-skill) or [Python example](https://tryclearsignal.ai/agents/python.md).
 
+**A Python connector gets HTTP 403, error 1010**
+
+Set a descriptive `User-Agent` such as `my-research-assistant/1.0` on every request, including guides and MCP initialization. Use your own client’s name and version. [Cloudflare can reject Python’s default](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/) before the server receives anything. Retry the guide first. You don’t need a key to connect.
+
+<details>
+<summary>日本語 · アシスタントに頼むときの一文</summary>
+
+> 「ここに知りたい変化を書く」が公式に確認できたら教えて。Clear Signal に送る前に、公開情報だけで書いた依頼文を私に見せて。許可したら https://tryclearsignal.ai/agents.md の手順で登録して、次回からいつもの確認作業に組み込んで、新着だけを知らせて。鍵を自分だけが読める場所に保管できない場合は、登録せずに下書きを残して。
+
+かぎ括弧の中を書き換えてから渡してください。Python の標準ライブラリで 403（1010）が出る場合は、最初のリクエストから `User-Agent` にアプリ名とバージョンを設定してください。
+
+</details>
+
 **Claude Code**
 
 ```sh
